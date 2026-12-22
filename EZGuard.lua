@@ -345,7 +345,7 @@ local function migrateSettings(settings)
 		settings.rangeCheck = true
 	end
 	if settings.debugLog == nil then
-		settings.debugLog = true
+		settings.debugLog = false
 	end
 	return settings
 end
@@ -929,7 +929,7 @@ EZGuard.DefaultSettings = {
 	burnEffects = true,
 	autoTarget = false,
 	rangeCheck = true,
-	debugLog = true,
+	debugLog = false,
 }
 
 EZGuard.Party = {}
@@ -1429,7 +1429,6 @@ function EZGuard.AutoTarget()
 	if not EZGuard.Settings.autoTarget
 		or EZGuard.NewGuardTarget.name == L""
 		or isSelfName(EZGuard.NewGuardTarget.name)
-		or not (resolveLiveTargetEvent(EZGuard.NewGuardTarget.name) or resolveTargetEvent(EZGuard.NewGuardTarget))
 		or EZGuard.NewGuardTarget.name == EZGuard.CurrentGuardTarget.name
 	then
 		if EZGuard.NewGuardTarget.name == L""
@@ -1442,10 +1441,10 @@ function EZGuard.AutoTarget()
 	end
 
 	-- Keep targeting the suggested ally until that ally is the friendly target.
+	-- PLAYER_TARGET_UPDATED already maintains CurrentFriendlyTarget.
 	if EZGuard.GuardPressState.pending then
 		return
 	end
-	refreshFriendlyTargetState()
 	if EZGuard.CurrentFriendlyTarget.name == EZGuard.NewGuardTarget.name then
 		EZGuard.AutoTargetState.lastBroadcastName = EZGuard.NewGuardTarget.name
 		return
@@ -1460,19 +1459,19 @@ function EZGuard.TryAutoTarget(player, force)
 		return
 	end
 
-	local targetEvent = resolveLiveTargetEvent(player.name) or resolveTargetEvent(player)
-	if not targetEvent then
-		debugLog("autotarget skip=no-target name=" .. plainText(player.name))
-		return
-	end
-	player.targetEvent = targetEvent
-
 	if not force
 		and EZGuard.AutoTargetState.pendingName == player.name
 		and currentTime < EZGuard.AutoTargetState.nextAllowedTime
 	then
 		return
 	end
+
+	local targetEvent = resolveLiveTargetEvent(player.name) or resolveTargetEvent(player)
+	if not targetEvent then
+		debugLog("autotarget skip=no-target name=" .. plainText(player.name))
+		return
+	end
+	player.targetEvent = targetEvent
 
 	local logKey = plainText(player.name) .. "|" .. tostring(targetEvent) .. "|" .. plainText(EZGuard.CurrentFriendlyTarget.name)
 	if EZGuard.AutoTargetState.lastLogKey ~= logKey then
@@ -2081,7 +2080,9 @@ local function buildPartyKey(players, selfName)
 		names[#names + 1] = plainText(selfName)
 	end
 	for i = 1, #players do
-		names[#names + 1] = plainText(players[i].name)
+		if not isSelfName(players[i].name) then
+			names[#names + 1] = plainText(players[i].name)
+		end
 	end
 	table.sort(names)
 	return table.concat(names, ",")
@@ -2105,7 +2106,7 @@ local function choosePrimaryCandidate(players, selfName)
 	-- when more than one suitable DPS is available.
 	local tanks = { plainText(selfName) }
 	for i = 1, #players do
-		if players[i].archeType == TANK then
+		if players[i].archeType == TANK and not isSelfName(players[i].name) then
 			tanks[#tanks + 1] = plainText(players[i].name)
 		end
 	end
@@ -2169,7 +2170,10 @@ local function refreshPrimaryGuardee(players, selfName)
 	local shouldReassign = partyChanged or primaryMissing or EZGuard.PrimaryGuardee.name == L""
 	if primaryEligible then
 		local best = choosePrimaryCandidate(players, selfName)
-		if best and primaryClass(best) < primaryClass(currentPrimary) then
+		if best
+			and not currentPrimary.guardByOther
+			and primaryClass(best) < primaryClass(currentPrimary)
+		then
 			shouldReassign = true
 		end
 		if state.primaryCoveredSince > 0 and (currentTime - state.primaryCoveredSince) >= PRIMARY_COVERED_SECONDS then
@@ -2539,14 +2543,14 @@ function installActionButtonHooks()
 
 	orgActionButtonUpdateBurning = ActionButton.UpdateBurning
 	function ActionButton.UpdateBurning(self, previousResource, currentResource)
-		if self.m_ActionId ~= getGuardAbilityId() then
+		if not isGuardAbilityButton(self) then
 			orgActionButtonUpdateBurning(self, previousResource, currentResource)
 		end
 	end
 
 	orgActionButtonUpdateInventory = ActionButton.UpdateInventory
 	function ActionButton.UpdateInventory(self)
-		if self.m_ActionId == getGuardAbilityId() then
+		if isGuardAbilityButton(self) then
 			EZGuard.RefreshGuardButtonAppearance()
 		else
 			orgActionButtonUpdateInventory(self)

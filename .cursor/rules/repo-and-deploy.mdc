@@ -13,4 +13,4 @@ alwaysApply: true
 .\tools\deploy.ps1
 ```
 
-  Optional: `-WhatIf`, `-Dest "…"`. Copies `EZGuard.mod` / `EZGuard.lua` / `EZGuard_Config.lua` / `libs\` and prunes extras under the destination.
+  Optional: `-WhatIf`, `-Dest "…"`. Copies `EZGuard.mod` / `EZGuard.lua` / `EZGuard_Config.lua` / `EZGuardConfig.xml` and prunes extras under the destination.

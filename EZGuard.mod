@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ModuleFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<UiMod name="EZGuard" version="1.29" date="07/10/2026" >
+	<UiMod name="EZGuard" version="1.38" date="22/12/2026" >
 		<Author name="Talladego" email="" />
 		<Description text="EZGuard" />
 		<VersionSettings gameVersion="1.4.8" windowsVersion="1.0" savedVariablesVersion="1.0" />
 
 		<Dependencies>
 			<Dependency name="EA_ActionBars" />
+			<Dependency name="EASystem_Utils" />
+			<Dependency name="EASystem_WindowUtils" />
+			<Dependency name="EATemplate_DefaultWindowSkin" />
+			<Dependency name="EA_SettingsWindow" />
 			<Dependency name="LibSlash" />
 		</Dependencies>
-			
-		<Files>
-			<File name="libs\LibStub.lua" />
-			<File name="libs\LibGUI.lua" />
-			<File name="libs\LibConfig.lua" />		
 
-			<File name="EZGuard_Config.lua" />		
-			<File name="EZGuard.lua" />			
+		<Files>
+			<File name="EZGuardConfig.xml" />
+			<File name="EZGuard.lua" />
 		</Files>
 
 		<SavedVariables>
@@ -25,6 +25,7 @@
 
 		<OnInitialize>
 			<CallFunction name="EZGuard.Initialize" />
+			<CreateWindow name="EZGuardConfig" show="false" />
 		</OnInitialize>
 
 		<OnUpdate>

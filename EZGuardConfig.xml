@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Scripts>
+    <Script file="EZGuard_Config.lua" />
+  </Scripts>
+  <Windows>
+    <Window name="EZGuardConfig" movable="true" savesettings="false" layer="secondary">
+      <Size>
+        <AbsPoint x="540" y="620" />
+      </Size>
+      <Anchors>
+        <Anchor point="center" relativePoint="center" />
+      </Anchors>
+      <EventHandlers>
+        <EventHandler event="OnInitialize" function="EZGuard_Config.Initialize" />
+        <EventHandler event="OnShown" function="EZGuard_Config.OnShown" />
+        <EventHandler event="OnHidden" function="WindowUtils.OnHidden" />
+        <EventHandler event="OnKeyEscape" function="EZGuard_Config.OnCancel" />
+      </EventHandlers>
+      <Windows>
+        <Window name="$parentBackground" inherits="EA_Window_DefaultBackgroundFrame" />
+        <Window name="$parentTitleBar" inherits="EA_TitleBar_Default" />
+        <DynamicImage name="$parentWindowImage" inherits="EA_Default_SettingsImage" />
+        <Button name="$parentClose" inherits="EA_Button_DefaultWindowClose">
+          <EventHandlers>
+            <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnCancel" />
+          </EventHandlers>
+        </Button>
+
+        <Window name="$parentButtonBackground" inherits="EA_Window_DefaultButtonBottomFrame" layer="background">
+          <Size>
+            <AbsPoint x="0" y="75" />
+          </Size>
+        </Window>
+
+        <Window name="$parentGeneral">
+          <Size>
+            <AbsPoint x="500" y="316" />
+          </Size>
+          <Anchors>
+            <Anchor point="bottomleft" relativePoint="topleft" relativeTo="$parentTitleBar">
+              <AbsPoint x="20" y="10" />
+            </Anchor>
+          </Anchors>
+          <Windows>
+            <FullResizeImage name="$parentBackground" inherits="SettingsSectionBackground" />
+            <Label name="$parentTitle" inherits="EA_Settings_SectionTitle">
+              <Size>
+                <AbsPoint x="400" y="25" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="10" y="10" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentInfo" font="font_default_text_small" wordwrap="true" textalign="left" maxchars="1024">
+              <Size>
+                <AbsPoint x="470" y="70" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="16" y="40" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Window name="$parentEnabled" inherits="EA_LabelCheckButton">
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="116" />
+                </Anchor>
+              </Anchors>
+              <EventHandlers>
+                <EventHandler event="OnInitialize" function="EA_LabelCheckButton.Initialize" />
+                <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnToggleEnabled" />
+              </EventHandlers>
+            </Window>
+            <Window name="$parentAutoTarget" inherits="EA_LabelCheckButton">
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="148" />
+                </Anchor>
+              </Anchors>
+              <EventHandlers>
+                <EventHandler event="OnInitialize" function="EA_LabelCheckButton.Initialize" />
+                <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnToggleAutoTarget" />
+              </EventHandlers>
+            </Window>
+            <Window name="$parentBurnEffects" inherits="EA_LabelCheckButton">
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="180" />
+                </Anchor>
+              </Anchors>
+              <EventHandlers>
+                <EventHandler event="OnInitialize" function="EA_LabelCheckButton.Initialize" />
+                <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnToggleBurnEffects" />
+              </EventHandlers>
+            </Window>
+            <Window name="$parentRangeCheck" inherits="EA_LabelCheckButtonWide">
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="212" />
+                </Anchor>
+              </Anchors>
+              <EventHandlers>
+                <EventHandler event="OnInitialize" function="EA_LabelCheckButton.Initialize" />
+                <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnToggleRangeCheck" />
+              </EventHandlers>
+            </Window>
+            <Window name="$parentDebugLog" inherits="EA_LabelCheckButton">
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="244" />
+                </Anchor>
+              </Anchors>
+              <EventHandlers>
+                <EventHandler event="OnInitialize" function="EA_LabelCheckButton.Initialize" />
+                <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnToggleDebugLog" />
+              </EventHandlers>
+            </Window>
+            <Label name="$parentDistanceLabel" font="font_default_text" textalign="left" maxchars="64">
+              <Size>
+                <AbsPoint x="280" y="24" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="280" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <EditBox name="$parentDistanceEdit" inherits="EA_EditBox_DefaultFrame" input="numbers" maxchars="4" handleinput="true">
+              <Size>
+                <AbsPoint x="80" y="28" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="310" y="276" />
+                </Anchor>
+              </Anchors>
+            </EditBox>
+          </Windows>
+        </Window>
+
+        <Window name="$parentAssignment">
+          <Size>
+            <AbsPoint x="500" y="150" />
+          </Size>
+          <Anchors>
+            <Anchor point="bottomleft" relativePoint="topleft" relativeTo="$parentTitleBar">
+              <AbsPoint x="20" y="336" />
+            </Anchor>
+          </Anchors>
+          <Windows>
+            <FullResizeImage name="$parentBackground" inherits="SettingsSectionBackground" />
+            <Label name="$parentTitle" inherits="EA_Settings_SectionTitle">
+              <Size>
+                <AbsPoint x="400" y="25" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="10" y="10" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentInfo" font="font_default_text_small" wordwrap="true" textalign="left" maxchars="1024">
+              <Size>
+                <AbsPoint x="470" y="32" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="16" y="38" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentPrimaryLabel" font="font_default_text" textalign="left" maxchars="64">
+              <Size>
+                <AbsPoint x="120" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="74" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentPrimaryValue" font="font_default_text" textalign="left" maxchars="80">
+              <Size>
+                <AbsPoint x="340" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="140" y="74" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentGuardingLabel" font="font_default_text" textalign="left" maxchars="64">
+              <Size>
+                <AbsPoint x="120" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="98" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentGuardingValue" font="font_default_text" textalign="left" maxchars="80">
+              <Size>
+                <AbsPoint x="340" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="140" y="98" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentReasonLabel" font="font_default_text" textalign="left" maxchars="64">
+              <Size>
+                <AbsPoint x="120" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="20" y="122" />
+                </Anchor>
+              </Anchors>
+            </Label>
+            <Label name="$parentReasonValue" font="font_default_text" textalign="left" maxchars="80">
+              <Size>
+                <AbsPoint x="340" y="22" />
+              </Size>
+              <Anchors>
+                <Anchor point="topleft" relativePoint="topleft">
+                  <AbsPoint x="140" y="122" />
+                </Anchor>
+              </Anchors>
+            </Label>
+          </Windows>
+        </Window>
+
+        <Button name="$parentOkayButton" inherits="EA_Button_DefaultResizeable">
+          <Size>
+            <AbsPoint x="160" y="39" />
+          </Size>
+          <Anchors>
+            <Anchor point="bottomleft" relativePoint="bottomleft" relativeTo="EZGuardConfig">
+              <AbsPoint x="15" y="-10" />
+            </Anchor>
+          </Anchors>
+          <EventHandlers>
+            <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnOkay" />
+          </EventHandlers>
+        </Button>
+        <Button name="$parentApplyButton" inherits="EA_Button_DefaultResizeable">
+          <Size>
+            <AbsPoint x="160" y="39" />
+          </Size>
+          <Anchors>
+            <Anchor point="right" relativePoint="left" relativeTo="$parentOkayButton">
+              <AbsPoint x="5" y="0" />
+            </Anchor>
+          </Anchors>
+          <EventHandlers>
+            <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnApply" />
+          </EventHandlers>
+        </Button>
+        <Button name="$parentCancelButton" inherits="EA_Button_DefaultResizeable">
+          <Size>
+            <AbsPoint x="160" y="39" />
+          </Size>
+          <Anchors>
+            <Anchor point="right" relativePoint="left" relativeTo="$parentApplyButton">
+              <AbsPoint x="5" y="0" />
+            </Anchor>
+          </Anchors>
+          <EventHandlers>
+            <EventHandler event="OnLButtonUp" function="EZGuard_Config.OnCancel" />
+          </EventHandlers>
+        </Button>
+      </Windows>
+    </Window>
+  </Windows>
+</Interface>

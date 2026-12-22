@@ -1,25 +1,81 @@
 # EZGuard
 
-Tank helper for Return of Reckoning. Picks a hurt party member in guard range and targets them when you use your guard ability.
+Tank helper for Return of Reckoning. Protects the ally who needs Guard most, keeps a primary DPS assignment, and targets them when you use your guard ability.
 
 ## Commands
 
 - `/ezguard` or `/ezg` — open settings
-- `/ezg toggle` — enable or disable
-- `/ezg on` / `/ezg off` — set enabled state
-- `/ezg <feet>` — set guard distance (example: `/ezg 50`)
-- Ctrl-click guard ability — toggle enabled/disabled
+- Click the `[EZGuard]` chat link — open settings
+- Ctrl-click guard ability — toggle enabled/disabled without using Guard
 
 ## Settings
 
 | Setting | Description |
 | --- | --- |
 | Enabled | Master toggle |
-| Auto Target | Automatically target the selected ally (you still press guard) |
+| Auto Target | Keep the selected ally targeted; Guard still waits until that ally is the friendly target |
 | Burn Effect | Glow guard button when a new guard candidate is available |
 | Range Check | Use overhead map distance lookup (disable to skip map scan) |
+| Selection log | Write Guard candidate and pick lines to `logs/uilog.log` |
 | Guard Distance | Max range in feet (default 50) |
-| Hitpoint factors | Lower weight = higher priority when HP is equal |
+| Guard Assignment | Read-only display of the primary guardee, current guard, and selection reason |
+
+## Version 1.38
+
+- Clicking the `[EZGuard]` chat link opens the settings window
+- Ctrl-click on Guard toggles EZGuard and no longer applies or removes Guard
+- The Guard button checkbox stays checked only while EZGuard is enabled
+- Guard switches wait for a clearer, longer-lasting need so a GCD is not spent on a weak swap
+
+## Version 1.37
+
+- A Guard press refreshes the intended ally from the current party, retargets them, and applies Guard only after they are the friendly target
+- The same press path runs in normal and Auto Target mode, including when Guard is already on that ally
+- Auto Target retargets as soon as the recommendation changes and checks the friendly target again on the Guard press
+- Guard press lines in `logs/uilog.log` show the intended ally, the friendly target, and whether Guard was allowed to fire
+
+## Version 1.36
+
+- Guard selection uses damage pressure, projected health, and emergencies instead of hitpoint factors
+- A primary guardee is chosen automatically, preferring an unguarded melee DPS, and restored when nobody else needs Guard more
+- Party changes, range, and another tank's Guard can reassign the primary
+- Config window shows the live Guard Assignment and no longer edits role weights
+
+## Version 1.35
+
+- Range Check caption uses the wide checkbox so "Range Check (map distance)" fits on one line
+
+## Version 1.34
+
+- Config General and Hitpoint Factors sit inside the window under the title bar
+
+## Version 1.33
+
+- Auto Target and click-to-guard never broadcast `TARGET_SELF` or select the player
+- Empty friendly target is no longer treated as self
+- Party and warband Guard targets use `GetGroupData` slot order
+- Auto Target keeps retrying until the selected ally is the friendly target
+
+## Version 1.32
+
+- Settings window uses stock EA / CustomUI chrome instead of LibGUI / LibConfig
+- Slash commands are `/ezguard` and `/ezg` to open settings
+- Selection debug lines go to `logs/uilog.log` while Selection log is enabled
+
+## Version 1.31
+
+- While any in-range ally is taking damage, selection still considers every role with the danger score
+- When nobody is taking damage, default back to a living DPS in range, preferably melee
+- Prefer a DPS with no visible Guarded effect when group buffs can be read; unknown guard state is treated as unguarded
+- Stay on the current DPS assignment while the party is stable
+
+## Version 1.30
+
+- Guard selection uses WarTriage-style danger score: missing HP, damage-rate urgency, role rank from the existing hitpoint factors, then lower HP, then closer distance
+- Limited LOS check on the current friendly target with the career Guard / Save Da Runts ability
+- Scenario HP merges `SCENARIO_PLAYER_HITS_UPDATED`
+- Party/warband HP reads live member status
+- Warband `TARGET_GROUP_MEMBER_n` slots skip self, matching current WarTriage
 
 ## Version 1.29
 

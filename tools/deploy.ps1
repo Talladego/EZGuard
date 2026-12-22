@@ -1,6 +1,6 @@
 # Deploy only runtime addon files from this repo to the live RoR AddOns folder.
-# Copies: EZGuard.mod + root runtime Lua + libs\
-# Removes anything else under Dest (.git, docs, README, old backups, workspace files, etc.).
+# Copies: EZGuard.mod + root runtime Lua/XML
+# Removes anything else under Dest (.git, docs, README, old libs, backups, workspace files, etc.).
 #
 # Usage:
 #   .\tools\deploy.ps1
@@ -22,11 +22,11 @@ $ModSrc = Join-Path $RepoRoot "EZGuard.mod"
 $RootFiles = @(
     "EZGuard.mod",
     "EZGuard.lua",
-    "EZGuard_Config.lua"
+    "EZGuard_Config.lua",
+    "EZGuardConfig.xml"
 )
 
 $RuntimeDirs = @(
-    "libs"
 )
 
 function Test-IsReparsePoint {
